@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhishek N Banjan — Electrical Operations &amp; Sustainability</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080B13;
+  --bg-alt:#0D1220;
+  --panel:#0F1526;
+  --glass:rgba(255,255,255,0.045);
+  --glass-strong:rgba(255,255,255,0.08);
+  --border:rgba(255,255,255,0.09);
+  --amber:#FFC93C;
+  --amber-soft:rgba(255,201,60,0.16);
+  --teal:#00E5C7;
+  --teal-soft:rgba(0,229,199,0.16);
+  --violet:#7C5CFF;
+  --violet-soft:rgba(124,92,255,0.18);
+  --orange:#FF6B35;
+  --text:#F3F5FA;
+  --muted:#8D97AC;
+  --muted-dim:#57607A;
+  --mono:'IBM Plex Mono',monospace;
+  --disp:'Space Grotesk',sans-serif;
+  --body:'Inter',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* ---------- Ambient grid backdrop ---------- */
+.grid-backdrop{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
+}
+.glow-blob{position:fixed;border-radius:50%;filter:blur(120px);z-index:0;pointer-events:none;opacity:0.35;}
+.blob1{width:520px;height:520px;background:var(--violet);top:-160px;left:-120px;}
+.blob2{width:480px;height:480px;background:var(--teal);top:400px;right:-180px;opacity:0.22;}
+.blob3{width:420px;height:420px;background:var(--amber);bottom:-140px;left:20%;opacity:0.18;}
+
+/* ---------- Nav ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 6vw;
+  background:rgba(8,11,19,0.7);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:var(--disp);font-weight:700;font-size:1.15rem;letter-spacing:0.02em;
+  display:flex;align-items:center;gap:10px;
+}
+.logo .bolt{color:var(--amber);font-size:1.3rem;}
+nav ul{list-style:none;display:flex;gap:32px;}
+nav a{color:var(--muted);text-decoration:none;font-size:0.92rem;font-weight:500;transition:color .2s;}
+nav a:hover{color:var(--text);}
+.nav-status{
+  display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:0.72rem;color:var(--teal);
+  border:1px solid var(--teal-soft);padding:6px 12px;border-radius:20px;background:var(--teal-soft);
+}
+.nav-status .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal);animation:pulse 1.8s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+@media (max-width:860px){nav ul{display:none;}}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;z-index:1;
+  padding:90px 6vw 70px;
+  display:grid;grid-template-columns:1.15fr 0.85fr;gap:50px;align-items:center;
+}
+@media (max-width:960px){.hero{grid-template-columns:1fr;padding-top:60px;}}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:0.75rem;letter-spacing:0.12em;color:var(--amber);
+  border:1px solid var(--amber-soft);background:var(--amber-soft);
+  padding:7px 14px;border-radius:20px;margin-bottom:22px;text-transform:uppercase;
+}
+h1.hero-title{
+  font-family:var(--disp);font-weight:700;font-size:clamp(2.6rem,5.2vw,4.4rem);line-height:1.03;letter-spacing:-0.01em;
+  margin-bottom:22px;
+}
+h1.hero-title .grad{
+  background:linear-gradient(100deg,var(--amber) 0%, var(--orange) 35%, var(--violet) 70%, var(--teal) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{color:var(--muted);font-size:1.08rem;line-height:1.65;max-width:560px;margin-bottom:34px;}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px;}
+.btn{
+  font-family:var(--body);font-weight:600;font-size:0.93rem;padding:13px 24px;border-radius:10px;
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:none;transition:transform .15s, box-shadow .15s;
+}
+.btn-primary{background:linear-gradient(100deg,var(--amber),var(--orange));color:#1a1206;box-shadow:0 8px 24px rgba(255,140,50,0.25);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,140,50,0.35);}
+.btn-ghost{background:var(--glass);border:1px solid var(--glass-strong);color:var(--text);}
+.btn-ghost:hover{background:var(--glass-strong);transform:translateY(-2px);}
+
+.stat-row{display:flex;gap:14px;flex-wrap:wrap;}
+.stat-chip{
+  background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:14px 18px;min-width:120px;
+  backdrop-filter:blur(10px);
+}
+.stat-chip .num{font-family:var(--disp);font-weight:700;font-size:1.6rem;}
+.stat-chip .lbl{font-family:var(--mono);font-size:0.68rem;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-top:2px;}
+.stat-chip.c1 .num{color:var(--amber);}
+.stat-chip.c2 .num{color:var(--teal);}
+.stat-chip.c3 .num{color:var(--violet);}
+
+/* Hero visual panel: substation one-line diagram + gauge */
+.hero-visual{position:relative;}
+.panel-card{
+  background:linear-gradient(160deg,var(--panel),var(--bg-alt));
+  border:1px solid var(--border);border-radius:22px;padding:28px;
+  box-shadow:0 30px 70px rgba(0,0,0,0.45);position:relative;overflow:hidden;
+}
+.panel-card::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(120deg, transparent 30%, rgba(124,92,255,0.08) 50%, transparent 70%);
+  pointer-events:none;
+}
+.panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.panel-header .title{font-family:var(--mono);font-size:0.75rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;}
+.panel-header .live{font-family:var(--mono);font-size:0.7rem;color:var(--teal);}
+
+.gauge-wrap{display:flex;align-items:center;gap:22px;margin-bottom:22px;}
+.gauge{width:132px;height:132px;position:relative;}
+.gauge svg{transform:rotate(-90deg);}
+.gauge .g-bg{fill:none;stroke:rgba(255,255,255,0.07);stroke-width:10;}
+.gauge .g-fg{fill:none;stroke:url(#gaugeGrad);stroke-width:10;stroke-linecap:round;stroke-dasharray:339;stroke-dashoffset:20;filter:drop-shadow(0 0 10px rgba(0,229,199,0.5));}
+.gauge-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.gauge-label .val{font-family:var(--disp);font-weight:700;font-size:1.7rem;}
+.gauge-label .unit{font-family:var(--mono);font-size:0.62rem;color:var(--muted);}
+.gauge-desc .t1{font-weight:600;font-size:1rem;margin-bottom:4px;}
+.gauge-desc .t2{color:var(--muted);font-size:0.85rem;line-height:1.5;}
+
+.diagram{border-top:1px solid var(--border);padding-top:18px;}
+.diagram-row{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:0.72rem;color:var(--muted);margin-bottom:10px;}
+.node{width:9px;height:9px;border-radius:2px;background:var(--amber);flex-shrink:0;}
+.node.t{background:var(--teal);}
+.node.v{background:var(--violet);}
+.line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent);}
+
+.float-badge{
+  position:absolute;top:-18px;right:-14px;background:var(--panel);border:1px solid var(--border);
+  border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:8px;
+  box-shadow:0 14px 30px rgba(0,0,0,0.4);font-family:var(--mono);font-size:0.68rem;
+  animation:float 5s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-9px);}}
+.float-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal);}
+
+/* ---------- Section shell ---------- */
+section{position:relative;z-index:1;padding:90px 6vw;}
+.section-head{margin-bottom:44px;max-width:680px;}
+.section-eyebrow{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.12em;color:var(--teal);text-transform:uppercase;margin-bottom:12px;}
+.section-title{font-family:var(--disp);font-weight:700;font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:14px;}
+.section-title span{color:var(--amber);}
+.section-desc{color:var(--muted);font-size:1rem;line-height:1.7;}
+
+/* ---------- About ---------- */
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:34px;}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr;}}
+.glass-card{
+  background:var(--glass);border:1px solid var(--border);border-radius:18px;padding:30px;backdrop-filter:blur(10px);
+}
+.about-text{font-size:1.02rem;line-height:1.8;color:#D8DCE6;}
+.about-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+.tag{font-family:var(--mono);font-size:0.72rem;padding:7px 13px;border-radius:20px;border:1px solid var(--border);color:var(--muted);}
+.mini-stats{display:flex;flex-direction:column;gap:16px;}
+.mini-stat{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--border);}
+.mini-stat:last-child{border-bottom:none;padding-bottom:0;}
+.mini-stat .k{font-family:var(--mono);font-size:0.78rem;color:var(--muted);}
+.mini-stat .v{font-family:var(--disp);font-weight:600;font-size:1.05rem;}
+
+/* ---------- Experience timeline (operations log) ---------- */
+.log{border-left:2px solid var(--border);margin-left:10px;}
+.log-entry{position:relative;padding:0 0 46px 34px;}
+.log-entry:last-child{padding-bottom:0;}
+.log-entry::before{
+  content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--amber);
+}
+.log-entry.active::before{background:var(--amber);box-shadow:0 0 12px var(--amber);}
+.log-meta{font-family:var(--mono);font-size:0.72rem;color:var(--teal);margin-bottom:6px;letter-spacing:0.04em;}
+.log-role{font-family:var(--disp);font-weight:600;font-size:1.2rem;margin-bottom:4px;}
+.log-org{color:var(--muted);font-size:0.9rem;margin-bottom:14px;}
+.log-points{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.log-points li{color:#C7CCDA;font-size:0.93rem;line-height:1.55;padding-left:18px;position:relative;}
+.log-points li::before{content:"—";position:absolute;left:0;color:var(--violet);}
+
+/* ---------- Skills ---------- */
+.skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+@media (max-width:900px){.skill-grid{grid-template-columns:1fr;}}
+.skill-card{background:var(--glass);border:1px solid var(--border);border-radius:18px;padding:26px;}
+.skill-cat{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.skill-cat .ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.skill-cat h3{font-family:var(--disp);font-weight:600;font-size:1.02rem;}
+.bar-row{margin-bottom:14px;}
+.bar-row:last-child{margin-bottom:0;}
+.bar-label{display:flex;justify-content:space-between;font-size:0.85rem;color:#C7CCDA;margin-bottom:6px;}
+.bar-track{height:6px;border-radius:4px;background:rgba(255,255,255,0.07);overflow:hidden;}
+.bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--amber),var(--orange));}
+.bar-fill.t{background:linear-gradient(90deg,var(--teal),#00A8FF);}
+.bar-fill.v{background:linear-gradient(90deg,var(--violet),#B98BFF);}
+.bar-fill.o{background:linear-gradient(90deg,var(--orange),#FF3D6E);}
+
+/* ---------- Certifications ---------- */
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+@media (max-width:900px){.cert-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:600px){.cert-grid{grid-template-columns:1fr;}}
+.cert-card{
+  background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:20px;
+  display:flex;gap:14px;align-items:flex-start;transition:transform .2s, border-color .2s;
+}
+.cert-card:hover{transform:translateY(-4px);border-color:var(--glass-strong);}
+.cert-badge{
+  width:42px;height:42px;border-radius:11px;flex-shrink:0;
+  background:linear-gradient(140deg,var(--violet-soft),var(--teal-soft));
+  border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+}
+.cert-name{font-size:0.9rem;font-weight:600;line-height:1.4;margin-bottom:3px;}
+.cert-issuer{font-family:var(--mono);font-size:0.7rem;color:var(--muted);}
+
+/* ---------- Education + Languages ---------- */
+.edu-lang-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;}
+@media (max-width:900px){.edu-lang-grid{grid-template-columns:1fr;}}
+.edu-item{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--border);}
+.edu-item:last-child{border-bottom:none;}
+.edu-date{font-family:var(--mono);font-size:0.75rem;color:var(--amber);min-width:100px;}
+.edu-deg{font-weight:600;margin-bottom:2px;}
+.edu-school{color:var(--muted);font-size:0.85rem;}
+.lang-list{display:flex;flex-direction:column;gap:14px;}
+.lang-item{display:flex;justify-content:space-between;align-items:center;}
+.lang-name{font-weight:500;}
+.lang-dots{display:flex;gap:4px;}
+.lang-dots span{width:8px;height:8px;border-radius:50%;background:var(--teal);}
+
+/* ---------- Contact ---------- */
+.contact-panel{
+  background:linear-gradient(150deg,var(--panel),var(--bg-alt));
+  border:1px solid var(--border);border-radius:24px;padding:52px 6vw;
+  display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;
+  position:relative;overflow:hidden;
+}
+.contact-panel::after{
+  content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+  background:var(--amber);opacity:0.12;filter:blur(100px);top:-100px;right:-60px;
+}
+.contact-left h2{font-family:var(--disp);font-weight:700;font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:10px;}
+.contact-left p{color:var(--muted);max-width:420px;}
+.contact-right{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1;}
+.contact-link{
+  display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-size:0.92rem;
+  font-family:var(--mono);border:1px solid var(--border);padding:10px 16px;border-radius:10px;background:var(--glass);
+  transition:border-color .2s, transform .2s;
+}
+.contact-link:hover{border-color:var(--teal);transform:translateX(4px);}
+
+footer{text-align:center;padding:34px 6vw;color:var(--muted-dim,#57607a);font-size:0.8rem;font-family:var(--mono);position:relative;z-index:1;}
+
+/* ---------- Chatbot ---------- */
+#chat-toggle{
+  position:fixed;bottom:26px;right:26px;z-index:100;width:60px;height:60px;border-radius:50%;
+  background:linear-gradient(135deg,var(--amber),var(--orange));border:none;cursor:pointer;
+  box-shadow:0 10px 30px rgba(255,140,50,0.4);display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+  transition:transform .2s;
+}
+#chat-toggle:hover{transform:scale(1.08);}
+#chat-toggle .pulse-ring{
+  position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--amber);opacity:0;animation:ring 2.4s infinite;
+}
+@keyframes ring{0%{opacity:0.6;transform:scale(0.9);}100%{opacity:0;transform:scale(1.3);}}
+
+#chat-panel{
+  position:fixed;bottom:100px;right:26px;z-index:100;width:360px;max-width:90vw;height:480px;max-height:70vh;
+  background:var(--panel);border:1px solid var(--border);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,0.6);
+  display:none;flex-direction:column;overflow:hidden;
+}
+#chat-panel.open{display:flex;}
+.chat-head{
+  padding:16px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;
+  background:linear-gradient(120deg,var(--violet-soft),var(--teal-soft));
+}
+.chat-head .ct-title{font-family:var(--disp);font-weight:600;font-size:0.95rem;display:flex;align-items:center;gap:8px;}
+.chat-head .ct-sub{font-family:var(--mono);font-size:0.65rem;color:var(--teal);margin-top:2px;}
+.chat-close{background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;line-height:1;}
+.chat-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;}
+.chat-body::-webkit-scrollbar{width:5px;}
+.chat-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+.msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:0.85rem;line-height:1.5;}
+.msg.bot{background:var(--glass);border:1px solid var(--border);align-self:flex-start;border-bottom-left-radius:4px;}
+.msg.user{background:linear-gradient(120deg,var(--amber),var(--orange));color:#1a1206;align-self:flex-end;border-bottom-right-radius:4px;font-weight:500;}
+.msg.typing{display:flex;gap:4px;align-items:center;}
+.msg.typing span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite;}
+.msg.typing span:nth-child(2){animation-delay:.2s;}
+.msg.typing span:nth-child(3){animation-delay:.4s;}
+@keyframes blink{0%,80%,100%{opacity:0.2;}40%{opacity:1;}}
+.chat-input-row{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border);}
+#chat-input{
+  flex:1;background:var(--glass);border:1px solid var(--border);border-radius:10px;color:var(--text);
+  padding:10px 12px;font-family:var(--body);font-size:0.85rem;outline:none;
+}
+#chat-input:focus{border-color:var(--teal);}
+#chat-send{
+  background:linear-gradient(135deg,var(--teal),#00A8FF);border:none;border-radius:10px;width:40px;color:#04241f;
+  cursor:pointer;font-size:1rem;font-weight:700;
+}
+.chat-suggestions{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 12px;}
+.sugg{font-family:var(--mono);font-size:0.68rem;color:var(--muted);border:1px solid var(--border);padding:5px 10px;border-radius:14px;cursor:pointer;background:var(--glass);}
+.sugg:hover{color:var(--text);border-color:var(--teal);}
+</style>
+</head>
+<body>
+
+<div class="grid-backdrop"></div>
+<div class="glow-blob blob1"></div>
+<div class="glow-blob blob2"></div>
+<div class="glow-blob blob3"></div>
+
+<header>
+  <div class="logo"><span class="bolt">⚡</span> A. BANJAN</div>
+  <nav><ul>
+    <li><a href="#about">Overview</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certs">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul></nav>
+  <div class="nav-status"><span class="dot"></span> GRID STATUS: ONLINE</div>
+</header>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">⚡ Electrical Ops · Project Delivery · ESG</div>
+    <h1 class="hero-title">Substations to <span class="grad">Sustainable Systems.</span></h1>
+    <p class="hero-sub">Abhishek N Banjan — an electrical engineering professional who spent eight-plus years keeping grids, sites and teams running, and is now channeling that field discipline into sustainability, ESG and data-informed operations.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">⚡ Get In Touch</a>
+      <a href="#experience" class="btn btn-ghost">View Operations Log</a>
+    </div>
+    <div class="stat-row">
+      <div class="stat-chip c1"><div class="num">8+</div><div class="lbl">Years Experience</div></div>
+      <div class="stat-chip c2"><div class="num">4</div><div class="lbl">Roles Held</div></div>
+      <div class="stat-chip c3"><div class="num">9</div><div class="lbl">Certifications</div></div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="float-badge"><span class="dot"></span> LIVE · 8+ YRS UPTIME</div>
+    <div class="panel-card">
+      <div class="panel-header">
+        <div class="title">System Overview</div>
+        <div class="live">● SYNCED</div>
+      </div>
+      <div class="gauge-wrap">
+        <div class="gauge">
+          <svg width="132" height="132" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FFC93C"/>
+                <stop offset="100%" stop-color="#00E5C7"/>
+              </linearGradient>
+            </defs>
+            <circle class="g-bg" cx="60" cy="60" r="54"></circle>
+            <circle class="g-fg" cx="60" cy="60" r="54"></circle>
+          </svg>
+          <div class="gauge-label"><div class="val">96%</div><div class="unit">RELIABILITY</div></div>
+        </div>
+        <div class="gauge-desc">
+          <div class="t1">Field-to-Report Discipline</div>
+          <div class="t2">Site execution, safety compliance and management reporting, kept in sync across every role.</div>
+        </div>
+      </div>
+      <div class="diagram">
+        <div class="diagram-row"><span class="node"></span> Substation Operations <span class="line"></span> NITK, 2019–23</div>
+        <div class="diagram-row"><span class="node t"></span> Project & Site Ops <span class="line"></span> Zero-Sum Wireless, 2023–Now</div>
+        <div class="diagram-row"><span class="node v"></span> ESG & Sustainability <span class="line"></span> Certified, 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-head">
+    <div class="section-eyebrow">// 01 — System Overview</div>
+    <h2 class="section-title">Grounded in the field, <span>wired for what's next.</span></h2>
+    <p class="section-desc">A single career built across four roles, two disciplines, and one consistent habit: showing up on-site, fixing what's broken, and reporting it clearly.</p>
+  </div>
+  <div class="about-grid">
+    <div class="glass-card about-text">
+      Abhishek is an electrical engineering professional with eight-plus years of hands-on experience across substation operations, electrical installation, project execution and site safety compliance. He currently works as a Senior Engineer in Project Operations and Implementation at Zero-Sum Wireless Solutions, where he coordinates cross-functional teams, runs site inspections, and manages recruitment and reporting using Excel, Power BI and project tracking tools.
+      <br><br>
+      In late 2024 he completed a Diploma in Environmental Management and a stack of certifications in ESG, sustainability and climate policy — layering a sustainability lens onto a career built in the field, with the aim of moving into ESG, EHS or environmental compliance work that draws on both.
+      <div class="about-tags">
+        <span class="tag">Substation Operations</span>
+        <span class="tag">Electrical Safety</span>
+        <span class="tag">Project Execution</span>
+        <span class="tag">ESG Frameworks</span>
+        <span class="tag">Power BI / SQL</span>
+        <span class="tag">Team Coordination</span>
+      </div>
+    </div>
+    <div class="glass-card mini-stats">
+      <div class="mini-stat"><span class="k">BASED IN</span><span class="v">Bengaluru, KA</span></div>
+      <div class="mini-stat"><span class="k">CURRENT ROLE</span><span class="v">Senior Engineer</span></div>
+      <div class="mini-stat"><span class="k">FOCUS AREAS</span><span class="v">Ops · ESG · Data</span></div>
+      <div class="mini-stat"><span class="k">LANGUAGES</span><span class="v">4 Spoken</span></div>
+      <div class="mini-stat"><span class="k">CERTIFICATIONS</span><span class="v">9 Completed</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-head">
+    <div class="section-eyebrow">// 02 — Operations Log</div>
+    <h2 class="section-title">Four roles, <span>one running log.</span></h2>
+    <p class="section-desc">From lighting panels to grid substations to project dashboards — a straight line of site-level accountability.</p>
+  </div>
+  <div class="log">
+    <div class="log-entry active">
+      <div class="log-meta">NOV 2023 — CURRENT</div>
+      <div class="log-role">Senior Engineer, Project Operations &amp; Implementation</div>
+      <div class="log-org">Zero-Sum Wireless Solutions India Pvt. Ltd. · Bengaluru, Karnataka</div>
+      <ul class="log-points">
+        <li>Leads project execution and site operations across cross-functional teams to ensure timely delivery.</li>
+        <li>Prepares project progress, incident and stock reports for management.</li>
+        <li>Runs site inspections and supports health, safety and compliance activity.</li>
+        <li>Owns end-to-end recruitment — sourcing, screening, interview coordination and onboarding.</li>
+        <li>Maintains recruitment trackers and operational databases using Excel, Power BI and project tools.</li>
+      </ul>
+    </div>
+    <div class="log-entry">
+      <div class="log-meta">MAY 2023 — OCT 2023</div>
+      <div class="log-role">Service Engineer</div>
+      <div class="log-org">IPA Pvt. Ltd. · Bengaluru, Karnataka</div>
+      <ul class="log-points">
+        <li>Diagnosed electrical faults using testing devices and maintained electrical appliances.</li>
+        <li>Collaborated with contractors and architects on active electrical projects.</li>
+        <li>Inspected and maintained electrical components and weighing equipment.</li>
+      </ul>
+    </div>
+    <div class="log-entry">
+      <div class="log-meta">FEB 2019 — APR 2023</div>
+      <div class="log-role">Substation Operator</div>
+      <div class="log-org">National Institute of Technology Karnataka · Mangalore, Karnataka</div>
+      <ul class="log-points">
+        <li>Installed, repaired and maintained electrical systems, wiring and circuit breakers.</li>
+        <li>Diagnosed electrical problems and ensured compliance with electrical safety codes.</li>
+        <li>Performed routine inspections and maintenance to identify and repair hazards.</li>
+      </ul>
+    </div>
+    <div class="log-entry">
+      <div class="log-meta">JUN 2018 — JAN 2019</div>
+      <div class="log-role">Electrician</div>
+      <div class="log-org">OM Shri Shiridi Sai Electricals · Mangalore, Karnataka</div>
+      <ul class="log-points">
+        <li>Installed and maintained lighting systems, electrical panels and appliances.</li>
+        <li>Ensured electrical systems complied with local codes and safety standards.</li>
+        <li>Provided cost estimates and collaborated with contractors on multiple projects.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head">
+    <div class="section-eyebrow">// 03 — Load Distribution</div>
+    <h2 class="section-title">Where the <span>skill load</span> sits.</h2>
+    <p class="section-desc">Four working circuits: hands-on electrical ops, people &amp; project delivery, sustainability frameworks, and the data tools that tie reporting together.</p>
+  </div>
+  <div class="skill-grid">
+    <div class="skill-card">
+      <div class="skill-cat"><div class="ic" style="background:var(--amber-soft);">⚡</div><h3>Electrical Operations</h3></div>
+      <div class="bar-row"><div class="bar-label"><span>Substation Operations</span></div><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>Fault Diagnosis &amp; Troubleshooting</span></div><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>Preventive &amp; Corrective Maintenance</span></div><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>Electrical Safety &amp; Compliance</span></div><div class="bar-track"><div class="bar-fill" style="width:93%"></div></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat"><div class="ic" style="background:var(--violet-soft);">🧭</div><h3>Project &amp; People</h3></div>
+      <div class="bar-row"><div class="bar-label"><span>Project Planning &amp; Execution</span></div><div class="bar-track"><div class="bar-fill v" style="width:90%"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>Team Leadership &amp; Manpower Coordination</span></div><div class="bar-track"><div class="bar-fill v" style="width:88%"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>Vendor &amp; Stakeholder Management</span></div><div class="bar-track"><div class="bar-fill v" style="width:85%"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>Recruitment Coordination</span></div><div class="bar-track"><div class="bar-fill v" style="width:87%"></div></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat"><div class="ic" style="background:var(--teal-soft);">🌱</div><h3>Sustainability &amp; ESG</h3></div>
+      <div class="bar-row"><div class="bar-label"><span>ESG Frameworks</span></div><div class="bar-track"><div class="bar-fill t" style="width:85%"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>Environmental Compliance</span></div><div class="bar-track"><div class="bar-fill t" style="width:83%"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>Climate Change &amp; Sustainable Development</span></div><div class="bar-track"><div class="bar-fill t" style="width:82%"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>Carbon Taxation &amp; Human Rights</span></div><div class="bar-track"><div class="bar-fill t" style="width:78%"></div></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat"><div class="ic" style="background:var(--amber-soft);">📊</div><h3>Data &amp; Reporting</h3></div>
+      <div class="bar-row"><div class="bar-label"><span>MS Excel &amp; Reporting</span></div><div class="bar-track"><div class="bar-fill o" style="width:90%"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>Power BI</span></div><div class="bar-track"><div class="bar-fill o" style="width:82%"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>SQL &amp; Databases</span></div><div class="bar-track"><div class="bar-fill o" style="width:78%"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>Management Reporting</span></div><div class="bar-track"><div class="bar-fill o" style="width:88%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="section-head">
+    <div class="section-eyebrow">// 04 — Certifications</div>
+    <h2 class="section-title">Nine credentials, <span>one direction.</span></h2>
+    <p class="section-desc">Built deliberately toward ESG, sustainability and data literacy — layered on top of an electrical engineering foundation.</p>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-card"><div class="cert-badge">🌍</div><div><div class="cert-name">Sustainability &amp; Corporate ESG</div><div class="cert-issuer">Reliance Foundation Skilling Academy</div></div></div>
+    <div class="cert-card"><div class="cert-badge">📘</div><div><div class="cert-name">Introduction to ESG</div><div class="cert-issuer">Corporate Finance Institute (CFI)</div></div></div>
+    <div class="cert-card"><div class="cert-badge">🌱</div><div><div class="cert-name">Advancing Sustainable Development in Practice</div><div class="cert-issuer">Practice Certification</div></div></div>
+    <div class="cert-card"><div class="cert-badge">🗄️</div><div><div class="cert-name">Database &amp; SQL</div><div class="cert-issuer">Infosys Springboard</div></div></div>
+    <div class="cert-card"><div class="cert-badge">⚖️</div><div><div class="cert-name">Climate Change &amp; Human Rights</div><div class="cert-issuer">UN CC:e-Learn</div></div></div>
+    <div class="cert-card"><div class="cert-badge">🏛️</div><div><div class="cert-name">Sustainable Development in Practice</div><div class="cert-issuer">UNITAR</div></div></div>
+    <div class="cert-card"><div class="cert-badge">📈</div><div><div class="cert-name">Introduction to Microsoft Excel</div><div class="cert-issuer">Excel Certification</div></div></div>
+    <div class="cert-card"><div class="cert-badge">📊</div><div><div class="cert-name">Power BI for Beginners</div><div class="cert-issuer">Power BI Certification</div></div></div>
+    <div class="cert-card"><div class="cert-badge">📉</div><div><div class="cert-name">Data Visualization with Power BI</div><div class="cert-issuer">Power BI Certification</div></div></div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-head">
+    <div class="section-eyebrow">// 05 — Foundations</div>
+    <h2 class="section-title">Education <span>&amp; languages.</span></h2>
+  </div>
+  <div class="edu-lang-grid">
+    <div class="glass-card">
+      <div class="edu-item">
+        <div class="edu-date">DEC 2024</div>
+        <div><div class="edu-deg">Diploma in Environmental Management</div><div class="edu-school">Alison</div></div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-date">MAY 2018</div>
+        <div><div class="edu-deg">Diploma, Electrical &amp; Electronics Engineering</div><div class="edu-school">S N Moodbidri Polytechnic, Mangalore, Karnataka</div></div>
+      </div>
+    </div>
+    <div class="glass-card">
+      <div class="lang-list">
+        <div class="lang-item"><span class="lang-name">English</span><div class="lang-dots"><span></span><span></span><span></span><span></span></div></div>
+        <div class="lang-item"><span class="lang-name">Kannada</span><div class="lang-dots"><span></span><span></span><span></span><span></span></div></div>
+        <div class="lang-item"><span class="lang-name">Hindi</span><div class="lang-dots"><span></span><span></span><span></span></div></div>
+        <div class="lang-item"><span class="lang-name">Tulu</span><div class="lang-dots"><span></span><span></span><span></span><span></span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-panel">
+    <div class="contact-left">
+      <h2>Let's connect the circuit.</h2>
+      <p>Open to Electrical Operations, Project Management, ESG/Sustainability and EHS roles. Reach out directly, or ask the assistant in the corner anything about the background above.</p>
+    </div>
+    <div class="contact-right">
+      <a class="contact-link" href="mailto:AbhishekBanjan100@gmail.com">✉ AbhishekBanjan100@gmail.com</a>
+      <a class="contact-link" href="tel:+919110814061">☎ +91 91108 14061</a>
+      <a class="contact-link" href="https://www.linkedin.com/in/abhishek-n-banjan-771737229" target="_blank" rel="noopener">🔗 LinkedIn Profile</a>
+      <a class="contact-link" href="#" onclick="return false;">📍 Bengaluru, Karnataka 560038</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Abhishek N Banjan · Built as a single-file portfolio, ready for GitHub Pages</footer>
+
+<!-- ---------- Chatbot ---------- -->
+<button id="chat-toggle" onclick="toggleChat()"><span class="pulse-ring"></span>⚡</button>
+<div id="chat-panel">
+  <div class="chat-head">
+    <div>
+      <div class="ct-title">⚡ Ask about Abhishek</div>
+      <div class="ct-sub">● ONLINE — AI ASSISTANT</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-body" id="chat-body">
+    <div class="msg bot">Hi! I'm a small assistant trained on Abhishek's resume. Ask me about his experience, skills, certifications or what he's looking for next.</div>
+  </div>
+  <div class="chat-suggestions">
+    <span class="sugg" onclick="sendSuggestion(this)">What's his core experience?</span>
+    <span class="sugg" onclick="sendSuggestion(this)">Is he open to ESG roles?</span>
+    <span class="sugg" onclick="sendSuggestion(this)">What tools does he use?</span>
+  </div>
+  <div class="chat-input-row">
+    <input id="chat-input" type="text" placeholder="Type a question..." onkeydown="if(event.key==='Enter')sendMessage();">
+    <button id="chat-send" onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<script>
+function toggleChat(){
+  document.getElementById('chat-panel').classList.toggle('open');
+}
+function sendSuggestion(el){
+  document.getElementById('chat-input').value = el.textContent;
+  sendMessage();
+}
+
+const RESUME_CONTEXT = `
+You are a friendly, concise assistant embedded in Abhishek N Banjan's personal portfolio website. Answer questions ONLY about Abhishek using the facts below. Keep answers short (2-4 sentences), warm, and specific. If asked something outside this resume, politely say you only have details from his resume and portfolio.
+
+PROFILE:
+Name: Abhishek N Banjan
+Location: Bengaluru, Karnataka, India
+Email: AbhishekBanjan100@gmail.com
+Phone: +91 9110814061
+LinkedIn: linkedin.com/in/abhishek-n-banjan-771737229
+
+SUMMARY:
+Electrical engineering professional with 8+ years of experience in electrical operations, substation operations, project implementation, maintenance and team coordination. Recently completed a Diploma in Environmental Management plus certifications in ESG, sustainability and climate change, and is now aiming toward Environmental Management, ESG, Sustainability, EHS or Environmental Compliance roles that combine his operational experience with sustainability knowledge.
+
+WORK HISTORY:
+1. Senior Engineer, Project Operations & Implementation — Zero-Sum Wireless Solutions India Pvt Ltd, Bengaluru (Nov 2023–Current). Leads project execution and site operations, prepares progress/incident/stock reports, runs site inspections and safety compliance, manages end-to-end recruitment, maintains trackers/databases with Excel, Power BI and project tools.
+2. Service Engineer — IPA Pvt Ltd, Bengaluru (May 2023–Oct 2023). Diagnosed electrical faults, maintained appliances, collaborated with contractors/architects, inspected electrical components and weighing equipment.
+3. Substation Operator — National Institute of Technology Karnataka, Mangalore (Feb 2019–Apr 2023). Installed/repaired/maintained electrical systems, wiring, circuit breakers; diagnosed faults; ensured safety code compliance; routine inspections and hazard repair.
+4. Electrician — OM Shri Shiridi Sai Electricals, Mangalore (Jun 2018–Jan 2019). Installed/maintained lighting systems and electrical panels; ensured code compliance; provided cost estimates.
+
+EDUCATION:
+- Diploma in Environmental Management, Alison (Dec 2024)
+- Diploma in Electrical & Electronics Engineering, S N Moodbidri Polytechnic, Mangalore (May 2018)
+
+CERTIFICATIONS:
+Sustainability & Corporate ESG (Reliance Foundation Skilling Academy); Introduction to ESG (CFI); Advancing Sustainable Development in Practice; Database and SQL (Infosys Springboard); An Introduction to Climate Change and Human Rights (UN CC:e-Learn); Introduction to Sustainable Development in Practice (UNITAR); Introduction to Microsoft Excel; Power BI for Beginners; Data Visualization with Power BI.
+
+SKILLS:
+Electrical Operations & Maintenance, Substation Operations, Preventive & Corrective Maintenance, Electrical Safety & Compliance, Fault Diagnosis & Troubleshooting, Project Planning & Execution, Team Leadership, Manpower Coordination, Vendor & Stakeholder Management, Resource Planning, Management Reporting, ESG Frameworks, Environmental Compliance, Sustainability Standards, Climate Change, Human Rights, Carbon Taxation, MS Excel, Power BI, SQL.
+
+LANGUAGES: English, Kannada, Hindi, Tulu.
+`;
+
+let chatHistory = [];
+
+async function sendMessage(){
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if(!text) return;
+  input.value = '';
+  appendMessage(text, 'user');
+  chatHistory.push({role:'user', content:text});
+  const typingEl = appendTyping();
+
+  try{
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 1000,
+        system: RESUME_CONTEXT,
+        messages: chatHistory
+      })
+    });
+    const data = await response.json();
+    typingEl.remove();
+    const textBlocks = (data.content || []).filter(b => b.type === "text").map(b => b.text);
+    const reply = textBlocks.join("\n").trim() || "Sorry, I couldn't generate a response just now — try again in a moment.";
+    appendMessage(reply, 'bot');
+    chatHistory.push({role:'assistant', content:reply});
+  }catch(err){
+    typingEl.remove();
+    appendMessage("Something went wrong reaching the assistant. Please try again.", 'bot');
+    console.error(err);
+  }
+}
+
+function appendMessage(text, who){
+  const body = document.getElementById('chat-body');
+  const div = document.createElement('div');
+  div.className = 'msg ' + who;
+  div.textContent = text;
+  body.appendChild(div);
+  body.scrollTop = body.scrollHeight;
+}
+
+function appendTyping(){
+  const body = document.getElementById('chat-body');
+  const div = document.createElement('div');
+  div.className = 'msg bot typing';
+  div.innerHTML = '<span></span><span></span><span></span>';
+  body.appendChild(div);
+  body.scrollTop = body.scrollHeight;
+  return div;
+}
+</script>
+
+</body>
+</html>
